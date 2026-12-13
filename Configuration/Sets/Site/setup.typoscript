@@ -1,0 +1,107 @@
+config {
+  compressJs = 1
+  compressCss = 1
+  concatenateCss = 0
+  admPanel = 0
+  headerComment (
+    Jugend für Deutschland e.V.
+    https://www.jfd-ev.de
+  )
+  spamProtectEmailAddresses = 2
+  spamProtectEmailAddresses_atSubst = (at)
+  spamProtectEmailAddresses_lastDotSubst = .
+}
+
+page = PAGE
+page {
+  meta {
+    viewport = width=device-width, initial-scale=1
+    robots = index,follow
+  }
+
+  shortcutIcon = EXT:jfd_sitepackage/Resources/Public/Icons/favicon.svg
+
+  includeCSS {
+    fonts = EXT:jfd_sitepackage/Resources/Public/Css/fonts.css
+    custom = EXT:jfd_sitepackage/Resources/Public/Css/custom.css
+  }
+
+  # Schriften vorladen (lokal gehostet, kein Google-Fonts-Aufruf)
+  headerData.1700 = COA
+  headerData.1700 {
+    10 = TEXT
+    10.value = <link rel="preload" href="{path : EXT:jfd_sitepackage/Resources/Public/Fonts/inter-latin.woff2}" as="font" type="font/woff2" crossorigin>
+    10.insertData = 1
+    20 = TEXT
+    20.value = <link rel="preload" href="{path : EXT:jfd_sitepackage/Resources/Public/Fonts/source-serif-4-latin.woff2}" as="font" type="font/woff2" crossorigin>
+    20.insertData = 1
+  }
+
+  10 = PAGEVIEW
+  10 {
+    paths.100 = EXT:jfd_sitepackage/Resources/Private/PageView/
+
+    variables {
+      donatePage = TEXT
+      donatePage.value = {$jfd.pages.donate}
+      contactPage = TEXT
+      contactPage.value = {$jfd.pages.contact}
+      contactName = TEXT
+      contactName.value = {$jfd.contact.name}
+      contactStreet = TEXT
+      contactStreet.value = {$jfd.contact.street}
+      contactCity = TEXT
+      contactCity.value = {$jfd.contact.city}
+      contactEmail = TEXT
+      contactEmail.value = {$jfd.contact.email}
+      copyright = TEXT
+      copyright.value = {$jfd.contact.copyright}
+    }
+
+    dataProcessing {
+      # Inhalte aller Spalten des Backend-Layouts → {content.<identifier>.records}
+      10 = page-content
+
+      # Hauptnavigation: erste Ebene unter der Startseite
+      20 = menu
+      20 {
+        special = directory
+        special.value.data = site:rootPageId
+        levels = 1
+        as = mainNavigation
+      }
+
+      # Academy-Unternavigation: Unterseiten der Seite mit Layout "Academy"
+      # (Startpunkt = erste Seite in der Rootline mit diesem Backend-Layout, siehe Partials/AcademyNav)
+      30 = menu
+      30 {
+        special = directory
+        special.value.data = leveluid:1
+        levels = 1
+        as = academyNavigation
+      }
+
+      40 = menu
+      40 {
+        if.isTrue = {$jfd.menu.footerVerein}
+        special = list
+        special.value = {$jfd.menu.footerVerein}
+        as = footerVerein
+      }
+      50 = menu
+      50 {
+        if.isTrue = {$jfd.menu.footerAcademy}
+        special = list
+        special.value = {$jfd.menu.footerAcademy}
+        as = footerAcademy
+      }
+      60 = menu
+      60 {
+        if.isTrue = {$jfd.menu.footerLegal}
+        special = list
+        special.value = {$jfd.menu.footerLegal}
+        as = footerLegal
+      }
+    }
+  }
+}

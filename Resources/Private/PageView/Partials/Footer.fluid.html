@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<footer class="site-footer">
+    <div class="container site-footer__grid">
+        <div class="site-footer__col">
+            <strong>{contactName}</strong>
+            <span class="text-muted">{contactStreet}<br>{contactCity}</span>
+            <f:if condition="{contactEmail}">
+                <f:link.email email="{contactEmail}" />
+            </f:if>
+            <f:if condition="{contactPage}">
+                <f:link.page pageUid="{contactPage}" class="site-footer__strong-link">Kontaktformular →</f:link.page>
+            </f:if>
+        </div>
+
+        <f:render section="FooterMenu" arguments="{items: footerVerein, label: 'Verein'}" />
+        <f:render section="FooterMenu" arguments="{items: footerAcademy, label: 'JFD-Academy'}" />
+        <f:render section="FooterMenu" arguments="{items: footerLegal, label: 'Rechtliches'}" />
+    </div>
+    <div class="container site-footer__meta">© {copyright}</div>
+</footer>
+
+<f:section name="FooterMenu">
+    <f:if condition="{items}">
+        <nav class="site-footer__col" aria-label="{label}">
+            <strong>{label}</strong>
+            <f:for each="{items}" as="item">
+                <a href="{item.link}" class="site-footer__link"{f:if(condition: item.target, then: ' target="{item.target}"')}>{item.title}</a>
+            </f:for>
+        </nav>
+    </f:if>
+</f:section>
+</html>

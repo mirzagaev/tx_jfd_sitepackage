@@ -1,0 +1,6 @@
+name: jfd/sitepackage
+label: 'JFD e.V. – Sitepackage'
+dependencies:
+  - typo3/fluid-styled-content
+  - typo3/form
+  - bootstrap-package/full

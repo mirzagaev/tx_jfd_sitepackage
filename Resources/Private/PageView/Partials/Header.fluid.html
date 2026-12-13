@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<header class="site-header">
+    <div class="container site-header__inner">
+        <f:link.page pageUid="{site.rootPageId}" class="brand" aria-label="JFD Startseite">
+            <f:render partial="Logo" />
+            <span class="brand__name">Jugend für<br>Deutschland e.V.</span>
+        </f:link.page>
+
+        <nav class="main-nav" aria-label="Hauptnavigation">
+            <f:for each="{mainNavigation}" as="item">
+                <a href="{item.link}"
+                   class="main-nav__link{f:if(condition: item.active, then: ' is-active')}"
+                   {f:if(condition: item.target, then: 'target="{item.target}"')}
+                   {f:if(condition: item.current, then: 'aria-current="page"')}>{item.title}</a>
+            </f:for>
+        </nav>
+
+        <f:if condition="{donatePage}">
+            <f:link.page pageUid="{donatePage}" class="btn btn--cta">Spenden</f:link.page>
+        </f:if>
+    </div>
+</header>
+</html>

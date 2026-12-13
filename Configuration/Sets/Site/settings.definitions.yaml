@@ -1,0 +1,66 @@
+categories:
+  jfd:
+    label: 'JFD Sitepackage'
+  jfd.pages:
+    label: 'Seiten'
+    parent: jfd
+  jfd.menu:
+    label: 'Menüs'
+    parent: jfd
+  jfd.contact:
+    label: 'Kontakt'
+    parent: jfd
+
+settings:
+  jfd.pages.donate:
+    label: 'Seite „Spenden“ (Button im Header)'
+    category: jfd.pages
+    type: int
+    default: 0
+  jfd.pages.contact:
+    label: 'Seite „Kontakt“ (Link im Footer)'
+    category: jfd.pages
+    type: int
+    default: 0
+
+  jfd.menu.footerVerein:
+    label: 'Footer-Spalte „Verein“ (Seiten-UIDs, kommagetrennt)'
+    category: jfd.menu
+    type: string
+    default: ''
+  jfd.menu.footerAcademy:
+    label: 'Footer-Spalte „JFD-Academy“ (Seiten-UIDs, kommagetrennt)'
+    category: jfd.menu
+    type: string
+    default: ''
+  jfd.menu.footerLegal:
+    label: 'Footer-Spalte „Rechtliches“ (Seiten-UIDs, kommagetrennt)'
+    category: jfd.menu
+    type: string
+    default: ''
+
+  jfd.contact.name:
+    label: 'Vereinsname'
+    category: jfd.contact
+    type: string
+    default: 'Jugend für Deutschland e.V.'
+  jfd.contact.street:
+    label: 'Straße'
+    category: jfd.contact
+    type: string
+    default: 'Espenlochweg 2 A'
+  jfd.contact.city:
+    label: 'Ort'
+    category: jfd.contact
+    type: string
+    default: 'Horb-Bittelbronn'
+  jfd.contact.email:
+    label: 'E-Mail'
+    category: jfd.contact
+    type: string
+    default: 'info@jfd-ev.de'
+  jfd.contact.copyright:
+    label: 'Copyright-Zeile'
+    category: jfd.contact
+    type: string
+    default: 'Jugend für Deutschland e.V. · gemeinnütziger Verein aus Baden-Württemberg'

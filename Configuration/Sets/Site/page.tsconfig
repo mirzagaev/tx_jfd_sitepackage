@@ -1,0 +1,55 @@
+mod.web_layout.BackendLayouts {
+  Default {
+    title = Standard
+    config.backend_layout {
+      colCount = 1
+      rowCount = 1
+      rows.1.columns.1 {
+        name = Inhalt
+        colPos = 0
+        identifier = main
+      }
+    }
+  }
+
+  Startseite {
+    title = Startseite
+    config.backend_layout {
+      colCount = 1
+      rowCount = 2
+      rows.1.columns.1 {
+        name = Bühne (Hero)
+        colPos = 1
+        identifier = hero
+      }
+      rows.2.columns.1 {
+        name = Inhalt
+        colPos = 0
+        identifier = main
+      }
+    }
+  }
+
+  Academy {
+    title = JFD-Academy (mit Unternavigation)
+    config.backend_layout {
+      colCount = 1
+      rowCount = 1
+      rows.1.columns.1 {
+        name = Inhalt
+        colPos = 0
+        identifier = main
+      }
+    }
+  }
+}
+
+# Abschnitts-Stile aus dem Prototyp für alle Inhaltselemente
+TCEFORM.tt_content.frame_class {
+  removeItems = ruler-before, ruler-after, indent, indent-left, indent-right
+  addItems {
+    band-surface = Weißes Band (mit Linien)
+    band-dark = Dunkles Band
+    box = Kasten (weiß, Rahmen)
+  }
+}
