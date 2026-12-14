@@ -1,0 +1,42 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <aside class="facts" aria-label="{f:if(condition: record.header, then: record.header, else: record.tx_jfd_eyebrow)}">
+        <f:render partial="Eyebrow" arguments="{text: record.tx_jfd_eyebrow}" />
+
+        <f:if condition="{record.image}">
+            <f:then>
+                <div class="facts__person">
+                    <f:for each="{record.image}" as="image">
+                        <f:image image="{image}" width="128c" height="128c" class="facts__photo" />
+                    </f:for>
+                    <div>
+                        <f:if condition="{record.header}"><strong class="facts__name">{record.header}</strong></f:if>
+                        <f:if condition="{record.subheader}"><span class="text-muted">{record.subheader}</span></f:if>
+                    </div>
+                </div>
+            </f:then>
+            <f:else>
+                <f:if condition="{record.header}"><h2 class="facts__title">{record.header}</h2></f:if>
+            </f:else>
+        </f:if>
+
+        <f:if condition="{record.bodytext}">
+            <div class="facts__text"><f:format.html>{record.bodytext}</f:format.html></div>
+        </f:if>
+
+        <f:if condition="{record.tx_jfd_items}">
+            <dl>
+                <f:for each="{record.tx_jfd_items}" as="item">
+                    <dt>{item.label}</dt>
+                    <dd>{item.title}</dd>
+                </f:for>
+            </dl>
+        </f:if>
+
+        <f:render partial="Buttons" arguments="{buttons: record.tx_jfd_buttons}" />
+    </aside>
+</f:section>
+</html>

@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <div class="jfd-stats">
+        <f:if condition="{record.header}"><h2 class="jfd-stats__title">{record.header}</h2></f:if>
+        <f:for each="{record.tx_jfd_items}" as="item">
+            <div class="stat">
+                <span class="stat__value">{item.title}</span>
+                <f:if condition="{item.text}"><span class="stat__text">{item.text}</span></f:if>
+            </div>
+        </f:for>
+    </div>
+</f:section>
+</html>

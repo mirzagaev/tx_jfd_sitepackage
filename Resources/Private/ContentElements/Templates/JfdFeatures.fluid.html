@@ -1,0 +1,76 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <f:variable name="variant">{f:if(condition: record.tx_jfd_variant, then: record.tx_jfd_variant, else: 'bars')}</f:variable>
+    <div class="jfd-features jfd-features--{variant}">
+        <f:if condition="{record.header} || {record.bodytext}">
+            <div class="jfd-section-head">
+                <f:if condition="{record.header}"><h2>{record.header}</h2></f:if>
+                <f:if condition="{record.bodytext}"><p class="jfd-lead"><f:format.nl2br>{record.bodytext}</f:format.nl2br></p></f:if>
+            </div>
+        </f:if>
+
+        <f:if condition="{variant} == 'list'">
+            <f:then>
+                <ol class="numbered jfd-cols-{record.tx_jfd_columns}">
+                    <f:for each="{record.tx_jfd_items}" as="item"><li>{item.title}</li></f:for>
+                </ol>
+            </f:then>
+            <f:else>
+                <div class="jfd-grid jfd-cols-{record.tx_jfd_columns}">
+                    <f:for each="{record.tx_jfd_items}" as="item" iteration="i">
+                        <div class="jfd-feature">
+                            <f:switch expression="{variant}">
+                                <f:case value="numbers">
+                                    <span class="jfd-feature__num">{i.cycle}</span>
+                                    <h3 class="jfd-feature__title">{item.title}</h3>
+                                    <f:render section="Text" arguments="{item: item}" />
+                                    <f:render section="Link" arguments="{item: item}" />
+                                </f:case>
+                                <f:case value="steps">
+                                    <span class="jfd-feature__step">{i.cycle}</span>
+                                    <h3 class="jfd-feature__title">{item.title}</h3>
+                                    <f:render section="Text" arguments="{item: item}" />
+                                    <f:if condition="{item.link}">
+                                        <f:link.typolink parameter="{item.link}" class="btn btn--primary btn--small">
+                                            <f:render partial="Icon" arguments="{name: item.icon}" />
+                                            {f:if(condition: item.label, then: item.label, else: 'Mehr erfahren')}
+                                        </f:link.typolink>
+                                    </f:if>
+                                </f:case>
+                                <f:case value="contact">
+                                    <span class="jfd-feature__icon"><f:render partial="Icon" arguments="{name: item.icon}" /></span>
+                                    <div class="jfd-feature__body">
+                                        <strong class="jfd-feature__title">{item.title}</strong>
+                                        <f:if condition="{item.text}"><span class="text-muted"><f:format.nl2br>{item.text}</f:format.nl2br></span></f:if>
+                                        <f:if condition="{item.link}">
+                                            <f:link.typolink parameter="{item.link}">{f:if(condition: item.label, then: item.label, else: 'Link öffnen')}</f:link.typolink>
+                                        </f:if>
+                                    </div>
+                                </f:case>
+                                <f:defaultCase>
+                                    <h3 class="jfd-feature__title">{item.title}</h3>
+                                    <f:render section="Text" arguments="{item: item}" />
+                                    <f:render section="Link" arguments="{item: item}" />
+                                </f:defaultCase>
+                            </f:switch>
+                        </div>
+                    </f:for>
+                </div>
+            </f:else>
+        </f:if>
+    </div>
+</f:section>
+
+<f:section name="Text">
+    <f:if condition="{item.text}"><p class="jfd-feature__text"><f:format.nl2br>{item.text}</f:format.nl2br></p></f:if>
+</f:section>
+
+<f:section name="Link">
+    <f:if condition="{item.link}">
+        <f:link.typolink parameter="{item.link}" class="jfd-more">{f:if(condition: item.label, then: item.label, else: 'Mehr erfahren')} →</f:link.typolink>
+    </f:if>
+</f:section>
+</html>

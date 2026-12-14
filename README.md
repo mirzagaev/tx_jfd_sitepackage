@@ -3,8 +3,8 @@
 TYPO3-v14-Sitepackage für [www.jfd-ev.de](https://www.jfd-ev.de) (Jugend für Deutschland e.V.).
 
 - Extension-Key: `jfd_sitepackage` · Composer: `jfd/sitepackage`
-- Rendering: PAGEVIEW + fluid_styled_content, **ohne** Bootstrap Package
-  (kann bei Bedarf im Site Set als Abhängigkeit `bootstrap-package/full` ergänzt werden)
+- Rendering: PAGEVIEW + fluid_styled_content; das Site Set bindet zusätzlich `bootstrap-package/full` ein
+- Eigene Inhaltselemente ohne Zusatz-Extension (TCA + TypoScript + Fluid im Sitepackage)
 - Design-Vorlage: HTML-Prototyp `_claude/jfd-prototyp`
 
 ## Installation
@@ -14,7 +14,10 @@ composer require jfd/sitepackage
 ```
 
 Im Backend unter **Sites → Setup** der Site das Set **„JFD e.V. – Sitepackage“** (`jfd/sitepackage`) zuweisen.
-Es bringt `typo3/fluid-styled-content` und `typo3/form` mit.
+Es bringt `typo3/fluid-styled-content`, `typo3/form` und `bootstrap-package/full` mit.
+
+Nach Installation und nach jeder Änderung an `ext_tables.sql`:
+**Wartung → Datenbank analysieren** (legt Felder/Tabelle an) und **Caches leeren**.
 
 ## Einrichtung
 
@@ -33,17 +36,56 @@ Es bringt `typo3/fluid-styled-content` und `typo3/form` mit.
 |---|---|---|
 | Standard | `Pages/Default.fluid.html` | alle normalen Seiten |
 | Startseite | `Pages/Startseite.fluid.html` | Startseite, Spalten „Bühne (Hero)“ + „Inhalt“ |
-| JFD-Academy | `Pages/Academy.fluid.html` | JFD-Academy und Unterseiten, mit Unternavigation (am besten auch als „Backend-Layout für Unterseiten“ setzen) |
+| Zweispaltig | `Pages/Zweispaltig.fluid.html` | Oben (volle Breite) · Links breit / Rechts schmal · Unten (volle Breite) – z. B. Kontakt, Spenden |
+| JFD-Academy | `Pages/Academy.fluid.html` | wie „Zweispaltig“, plus Unternavigation (auf der Academy-Seite auch als „Backend-Layout für Unterseiten“ setzen) |
 
 Die Hauptnavigation zeigt die erste Ebene unter der Startseite (Seiten mit „Im Menü verbergen“ fehlen).
 
 **Abschnitts-Stile** über das Feld *Rahmen* im Inhaltselement: „Weißes Band“, „Dunkles Band“, „Kasten“.
 
+## Inhaltselemente (Gruppe „JFD e.V.“)
+
+| Element | CType | Felder / Varianten | Beispiel im Prototyp |
+|---|---|---|---|
+| Seitenkopf | `jfd_hero` | Kopfzeile, H1, Einleitung, Schlagwörter, ≤ 2 Buttons, optional Bild | Kopf jeder Seite, Hero der Startseite |
+| Raster | `jfd_features` | Darstellung: Farbbalken · Nummern · Schritte · Liste 01–06 · Textspalten · Kontaktangaben; 1–4 Spalten | Werte, Kurse, Eltern-Tipps, Mitgliedschaft-Schritte, Sprösslinge-Liste, Über uns, Kontaktdaten |
+| Teaser-Karten | `jfd_teasers` | Karten mit Zielgruppe, Titel, Text, Link; „Alle ansehen“-Link | Academy-Angebote |
+| Kennzahlen | `jfd_stats` | Kennzahl + Erläuterung (Standard: dunkles Band) | „Was unsere Teilnehmenden erreichen“ |
+| Handlungsaufruf | `jfd_cta` | Überschrift, Text, ≤ 3 Buttons | „Unterstützen Sie unsere Arbeit“ |
+| Info-Kasten | `jfd_infobox` | Kopfzeile, Titel, optional Foto + Unterzeile, Text, Angaben-Liste, Buttons | „Auf einen Blick“, Spendenkonto, Online spenden, Ansprechperson |
+| Zitat / Motto | `jfd_quote` | Kopfzeile, Zitat (Standard: dunkles Band) | Motto der Eliten |
+
+Standard-Elemente: *Text & Medien* (Über uns „Was wir tun“, Eliten), *Bilder* (Vereinsheim-Galerie),
+*Text* (Danke-Text), *Formular* → „Kontakt“ aus `Resources/Private/Forms/Kontakt.form.yaml`.
+
+Listeneinträge (Buttons, Raster-Einträge, Karten, Kennzahlen, Angaben) liegen in der Tabelle `tx_jfdsitepackage_item`.
+
+### Seitenaufbau nach Prototyp
+
+| Seite | Layout | Elemente |
+|---|---|---|
+| Startseite | Startseite | Bühne: Seitenkopf mit Bild · Inhalt: Raster *Farbbalken* (Weißes Band), Teaser-Karten, Kennzahlen, Bilder, Handlungsaufruf |
+| Über uns | Standard | Seitenkopf, Text & Medien, Raster *Farbbalken* (Weißes Band), Raster *Textspalten* 2, Handlungsaufruf |
+| JFD-Academy | JFD-Academy | Seitenkopf mit Bild, Raster *Farbbalken* 4 (Weißes Band), Teaser-Karten, Kennzahlen, Handlungsaufruf |
+| Sprösslinge | JFD-Academy | Links: Seitenkopf mit Schlagwörtern · Rechts: Info-Kasten · Unten: Raster *Liste* (Weißes Band), Bilder |
+| Eliten | JFD-Academy | Links: Seitenkopf · Rechts: Info-Kasten · Unten: Zitat, Text & Medien |
+| Für Eltern | JFD-Academy | Links: Seitenkopf · Rechts: Info-Kasten mit Foto · Unten: Raster *Nummern* (Weißes Band), Handlungsaufruf |
+| Mitgliedschaft | Standard | Seitenkopf, Raster *Schritte*, Raster *Textspalten* 2 (Weißes Band), Handlungsaufruf |
+| Spenden | Zweispaltig | Oben: Seitenkopf · Links/Rechts: Info-Kasten Spendenkonto / Online · Unten: Raster *Farbbalken* (Weißes Band), Text zentriert |
+| Vereinsheim | Standard | Seitenkopf, Bilder (3 Spalten), Raster *Kontaktangaben* (Adresse, Anfahrt) – im Prototyp noch ein Abschnitt der Startseite |
+| Kontakt | Zweispaltig | Oben: Seitenkopf · Links: Raster *Kontaktangaben* 1 Spalte, Bild/Karte · Rechts: Formular „Kontakt“ |
+
 ## Struktur
 
 ```
 Configuration/Sets/Site/        Site Set: config, settings, TypoScript, Page TSconfig
+Configuration/TCA/              Inhaltselemente (Overrides/tt_content.php), Tabelle tx_jfdsitepackage_item
+Configuration/TypoScript/       Rendering der Inhaltselemente
+Configuration/Form/             Formular-Setup (Formulare aus dem Sitepackage erlauben)
 Resources/Private/PageView/     Layouts, Pages (= Backend-Layouts), Partials (Header, AcademyNav, Footer, Logo)
+Resources/Private/ContentElements/  Templates + Partials der Inhaltselemente
+Resources/Private/Forms/        Kontakt.form.yaml
+ext_tables.sql                  Zusatzfelder tt_content + Tabelle tx_jfdsitepackage_item
 Resources/Public/Css/           fonts.css (lokale Schriften), custom.css (Tokens + Komponenten)
 Resources/Public/Fonts/         Inter, Source Serif 4 (WOFF2, variabel)
 Resources/Public/Icons/         favicon.svg, Extension.svg
@@ -51,7 +93,5 @@ Resources/Public/Icons/         favicon.svg, Extension.svg
 
 ## Offen
 
-- Eigene Inhaltselemente für Hero, Werte, Teaser-Karten, Kennzahlen, „Auf einen Blick“
-  (CSS-Klassen `.eyebrow`, `.value`, `.card`, `.stat`, `.facts`, `.chips`, `.numbered` liegen schon in `custom.css`)
-- Kontaktformular (EXT:form), Karte mit Zwei-Klick-Lösung, Spenden-Link
+- Karte mit Zwei-Klick-Lösung, Spenden-Link
 - Inhalte: IBAN/BIC, Sprösslinge Werte 5/6, Eliten-Termine, Mitgliedschaft.pdf, Postanschrift

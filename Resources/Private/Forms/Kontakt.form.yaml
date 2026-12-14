@@ -1,0 +1,89 @@
+identifier: kontakt
+label: 'Kontakt'
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: 'Nachricht senden'
+finishers:
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Kontaktanfrage über jfd-ev.de: {anliegen}'
+      recipients:
+        info@jfd-ev.de: 'Jugend für Deutschland e.V.'
+      # Absender muss über den Mailserver der Domain versendet werden dürfen
+      senderAddress: 'noreply@jfd-ev.de'
+      senderName: 'Website jfd-ev.de'
+      replyToRecipients:
+        '{email}': '{name}'
+      addHtmlPart: true
+      attachUploads: false
+  -
+    identifier: Confirmation
+    options:
+      message: 'Vielen Dank für Ihre Nachricht! Wir melden uns so bald wie möglich bei Ihnen.'
+renderables:
+  -
+    identifier: page-1
+    type: Page
+    label: 'Nachricht senden'
+    renderables:
+      -
+        identifier: name
+        type: Text
+        label: 'Name'
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: name
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: email
+        type: Email
+        label: 'E-Mail'
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+          -
+            identifier: EmailAddress
+      -
+        identifier: anliegen
+        type: SingleSelect
+        label: 'Anliegen'
+        defaultValue: 'Allgemeine Frage'
+        properties:
+          options:
+            'Allgemeine Frage': 'Allgemeine Frage'
+            'JFD-Academy / Anmeldung': 'JFD-Academy / Anmeldung'
+            'Beratung für Eltern': 'Beratung für Eltern'
+            'Mitgliedschaft': 'Mitgliedschaft'
+            'Spenden': 'Spenden'
+            'Partnerschaft': 'Partnerschaft'
+      -
+        identifier: nachricht
+        type: Textarea
+        label: 'Nachricht'
+        properties:
+          fluidAdditionalAttributes:
+            rows: 6
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        identifier: datenschutz
+        type: Checkbox
+        label: 'Ich habe die Datenschutzerklärung gelesen und bin mit der Verarbeitung meiner Angaben zur Beantwortung meiner Anfrage einverstanden.'
+        properties:
+          value: '1'
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          -
+            identifier: NotEmpty

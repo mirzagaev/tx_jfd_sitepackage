@@ -1,0 +1,60 @@
+# JFD-Inhaltselemente (TCA: Configuration/TCA/Overrides/tt_content.php)
+# Templates: Resources/Private/ContentElements/Templates/
+# "record-transformation" stellt {record} bereit – inkl. aufgelöster Listeneinträge und Bilder.
+
+# EXT:form – Formulare aus Resources/Private/Forms/ im Frontend erlauben
+plugin.tx_form.settings.yamlConfigurations.1700 = EXT:jfd_sitepackage/Configuration/Form/FormSetup.yaml
+
+lib.contentElement {
+  templateRootPaths.200 = EXT:jfd_sitepackage/Resources/Private/ContentElements/Templates/
+  partialRootPaths.200 = EXT:jfd_sitepackage/Resources/Private/ContentElements/Partials/
+}
+
+tt_content.jfd_hero =< lib.contentElement
+tt_content.jfd_hero {
+  templateName = JfdHero
+  dataProcessing.1000 = record-transformation
+  # Schlagwörter (eins pro Zeile) → {tags}
+  dataProcessing.1010 = split
+  dataProcessing.1010 {
+    fieldName = tx_jfd_tags
+    delimiter.char = 10
+    removeEmptyEntries = 1
+    as = tags
+  }
+}
+
+tt_content.jfd_features =< lib.contentElement
+tt_content.jfd_features {
+  templateName = JfdFeatures
+  dataProcessing.1000 = record-transformation
+}
+
+tt_content.jfd_teasers =< lib.contentElement
+tt_content.jfd_teasers {
+  templateName = JfdTeasers
+  dataProcessing.1000 = record-transformation
+}
+
+tt_content.jfd_stats =< lib.contentElement
+tt_content.jfd_stats {
+  templateName = JfdStats
+  dataProcessing.1000 = record-transformation
+}
+
+tt_content.jfd_cta =< lib.contentElement
+tt_content.jfd_cta {
+  templateName = JfdCta
+  dataProcessing.1000 = record-transformation
+}
+
+tt_content.jfd_infobox =< lib.contentElement
+tt_content.jfd_infobox {
+  templateName = JfdInfobox
+  dataProcessing.1000 = record-transformation
+}
+
+tt_content.jfd_quote =< lib.contentElement
+tt_content.jfd_quote {
+  templateName = JfdQuote
+}

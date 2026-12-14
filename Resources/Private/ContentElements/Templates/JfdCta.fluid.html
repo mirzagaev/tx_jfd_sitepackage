@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <div class="jfd-cta">
+        <div class="jfd-cta__text">
+            <h2>{record.header}</h2>
+            <f:if condition="{record.bodytext}"><p class="jfd-lead"><f:format.nl2br>{record.bodytext}</f:format.nl2br></p></f:if>
+        </div>
+        <f:render partial="Buttons" arguments="{buttons: record.tx_jfd_buttons}" />
+    </div>
+</f:section>
+</html>

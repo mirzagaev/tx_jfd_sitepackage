@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <div class="jfd-hero{f:if(condition: record.image, then: ' jfd-hero--media')}">
+        <div class="jfd-hero__text">
+            <f:render partial="Eyebrow" arguments="{text: record.tx_jfd_eyebrow, bars: 1}" />
+            <h1 class="jfd-hero__title">{record.header}</h1>
+            <f:if condition="{record.bodytext}">
+                <div class="jfd-lead jfd-lead--large"><f:format.html>{record.bodytext}</f:format.html></div>
+            </f:if>
+            <f:if condition="{tags}">
+                <ul class="chips">
+                    <f:for each="{tags}" as="tag"><li class="chip">{tag}</li></f:for>
+                </ul>
+            </f:if>
+            <f:render partial="Buttons" arguments="{buttons: record.tx_jfd_buttons}" />
+        </div>
+        <f:for each="{record.image}" as="image">
+            <div class="jfd-hero__media jfd-media">
+                <f:image image="{image}" maxWidth="900" />
+            </div>
+        </f:for>
+    </div>
+</f:section>
+</html>

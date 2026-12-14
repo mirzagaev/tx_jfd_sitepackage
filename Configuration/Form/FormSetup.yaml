@@ -1,0 +1,6 @@
+# Formulare aus dem Sitepackage im Formular-Modul und im Element „Formular“ verfügbar machen
+persistenceManager:
+  allowedExtensionPaths:
+    1700: 'EXT:jfd_sitepackage/Resources/Private/Forms/'
+  allowSaveToExtensionPaths: false
+  allowDeleteFromExtensionPaths: false

@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Argumente: text, bars (true = Farbbalken in Logo-Farben davor)</f:comment>
+<f:if condition="{text}">
+    <div class="eyebrow">
+        <f:if condition="{bars}"><span class="eyebrow__bars" aria-hidden="true"><span></span><span></span><span></span></span></f:if>
+        {text}
+    </div>
+</f:if>
+</html>

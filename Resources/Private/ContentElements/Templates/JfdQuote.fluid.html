@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <figure class="jfd-quote">
+        <f:if condition="{data.tx_jfd_eyebrow}"><figcaption class="jfd-quote__label">{data.tx_jfd_eyebrow}</figcaption></f:if>
+        <blockquote class="jfd-quote__text"><p><f:format.nl2br>{data.bodytext}</f:format.nl2br></p></blockquote>
+    </figure>
+</f:section>
+</html>

@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <div class="jfd-teasers">
+        <f:if condition="{record.header} || {record.bodytext} || {record.tx_jfd_buttons}">
+            <div class="jfd-section-head jfd-section-head--split">
+                <div>
+                    <f:if condition="{record.header}"><h2>{record.header}</h2></f:if>
+                    <f:if condition="{record.bodytext}"><p class="jfd-lead"><f:format.nl2br>{record.bodytext}</f:format.nl2br></p></f:if>
+                </div>
+                <f:for each="{record.tx_jfd_buttons}" as="button">
+                    <f:link.typolink parameter="{button.link}" class="jfd-more">{button.title} →</f:link.typolink>
+                </f:for>
+            </div>
+        </f:if>
+        <div class="jfd-grid jfd-cols-3">
+            <f:for each="{record.tx_jfd_items}" as="item">
+                <f:link.typolink parameter="{item.link}" class="card">
+                    <f:if condition="{item.label}"><span class="card__label">{item.label}</span></f:if>
+                    <span class="card__title">{item.title}</span>
+                    <f:if condition="{item.text}"><span class="card__text">{item.text}</span></f:if>
+                    <span class="card__more">Mehr erfahren →</span>
+                </f:link.typolink>
+            </f:for>
+        </div>
+    </div>
+</f:section>
+</html>

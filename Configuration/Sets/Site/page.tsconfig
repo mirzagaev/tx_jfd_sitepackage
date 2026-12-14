@@ -30,18 +30,43 @@ mod.web_layout.BackendLayouts {
     }
   }
 
-  Academy {
-    title = JFD-Academy (mit Unternavigation)
+  # Oben volle Breite, darunter zwei Spalten (breit | schmal), dann wieder volle Breite.
+  # Z. B. Kontakt (Kontaktangaben | Formular), Spenden (Konto | Online), Sprösslinge (Seitenkopf | Auf einen Blick)
+  Zweispaltig {
+    title = Zweispaltig
     config.backend_layout {
-      colCount = 1
-      rowCount = 1
+      colCount = 2
+      rowCount = 3
       rows.1.columns.1 {
-        name = Inhalt
+        name = Oben (volle Breite)
         colPos = 0
+        colspan = 2
         identifier = main
+      }
+      rows.2.columns {
+        1 {
+          name = Links (breit)
+          colPos = 2
+          identifier = left
+        }
+        2 {
+          name = Rechts (schmal)
+          colPos = 3
+          identifier = right
+        }
+      }
+      rows.3.columns.1 {
+        name = Unten (volle Breite)
+        colPos = 4
+        colspan = 2
+        identifier = bottom
       }
     }
   }
+
+  # Wie „Zweispaltig“, zusätzlich mit Unternavigation der JFD-Academy
+  Academy < .Zweispaltig
+  Academy.title = JFD-Academy (mit Unternavigation)
 }
 
 # Abschnitts-Stile aus dem Prototyp für alle Inhaltselemente

@@ -37,6 +37,10 @@ page {
     20.insertData = 1
   }
 
+  # page.10 vorher leeren: Abhängige Sets (z. B. bootstrap-package/full) definieren
+  # page.10 mit eigenen dataProcessing-Einträgen, die sich sonst mit unseren mischen
+  # (z. B. "languages" → "MenuProcessor Configuration contains invalid Arguments").
+  10 >
   10 = PAGEVIEW
   10 {
     paths.100 = EXT:jfd_sitepackage/Resources/Private/PageView/
@@ -105,3 +109,5 @@ page {
     }
   }
 }
+
+@import 'EXT:jfd_sitepackage/Configuration/TypoScript/ContentElements.typoscript'

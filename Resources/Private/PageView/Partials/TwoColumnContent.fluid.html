@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Spalten der Backend-Layouts „Zweispaltig“ und „Academy“: main, left, right, bottom</f:comment>
+<f:render partial="ContentArea" arguments="{records: content.main.records}" />
+
+<f:if condition="{content.left.records} || {content.right.records}">
+    <div class="page-columns">
+        <div class="page-columns__left">
+            <f:render partial="ContentArea" arguments="{records: content.left.records}" />
+        </div>
+        <div class="page-columns__right">
+            <f:render partial="ContentArea" arguments="{records: content.right.records}" />
+        </div>
+    </div>
+</f:if>
+
+<f:render partial="ContentArea" arguments="{records: content.bottom.records}" />
+</html>
