@@ -1,0 +1,39 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <div class="jfd-contact{f:if(condition: form, else: ' jfd-contact--no-form')}">
+        <div class="jfd-contact__info">
+            <f:if condition="{record.tx_jfd_items}">
+                <div class="jfd-contact__card">
+                    <f:for each="{record.tx_jfd_items}" as="item">
+                        <div class="jfd-contact__item">
+                            <span class="jfd-feature__icon"><f:render partial="Icon" arguments="{name: item.icon}" /></span>
+                            <div class="jfd-feature__body">
+                                <strong class="jfd-contact__label">{item.title}</strong>
+                                <f:if condition="{item.text}"><span class="text-muted"><f:format.nl2br>{item.text}</f:format.nl2br></span></f:if>
+                                <f:if condition="{item.link}">
+                                    <f:link.typolink parameter="{item.link}">{f:if(condition: item.label, then: item.label, else: 'Link öffnen')}</f:link.typolink>
+                                </f:if>
+                            </div>
+                        </div>
+                    </f:for>
+                </div>
+            </f:if>
+            <f:for each="{record.image}" as="image">
+                <div class="jfd-media jfd-contact__media">
+                    <f:image image="{image}" maxWidth="800" />
+                </div>
+            </f:for>
+        </div>
+
+        <f:if condition="{form}">
+            <div class="jfd-contact__form">
+                <f:if condition="{record.subheader}"><h2 class="jfd-contact__form-title">{record.subheader}</h2></f:if>
+                <f:format.raw>{form}</f:format.raw>
+            </div>
+        </f:if>
+    </div>
+</f:section>
+</html>

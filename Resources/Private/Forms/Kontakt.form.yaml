@@ -26,7 +26,8 @@ renderables:
   -
     identifier: page-1
     type: Page
-    label: 'Nachricht senden'
+    # Überschrift kommt aus dem Element „Kontakt“ (Feld „Überschrift über dem Formular“)
+    label: ''
     renderables:
       -
         identifier: name

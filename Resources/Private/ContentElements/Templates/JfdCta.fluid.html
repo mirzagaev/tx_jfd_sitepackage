@@ -3,7 +3,7 @@
 <f:section name="Header" />
 
 <f:section name="Main">
-    <div class="jfd-cta">
+    <div class="jfd-cta jfd-cta--{f:if(condition: record.tx_jfd_style, then: record.tx_jfd_style, else: 'light')}">
         <div class="jfd-cta__text">
             <h2>{record.header}</h2>
             <f:if condition="{record.bodytext}"><p class="jfd-lead"><f:format.nl2br>{record.bodytext}</f:format.nl2br></p></f:if>

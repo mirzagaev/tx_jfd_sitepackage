@@ -90,6 +90,8 @@ page {
         if.isTrue = {$jfd.menu.footerVerein}
         special = list
         special.value = {$jfd.menu.footerVerein}
+        # ausdrücklich gewählte Seiten auch zeigen, wenn „Im Menü verbergen“ gesetzt ist
+        includeNotInMenu = 1
         as = footerVerein
       }
       50 = menu
@@ -97,6 +99,8 @@ page {
         if.isTrue = {$jfd.menu.footerAcademy}
         special = list
         special.value = {$jfd.menu.footerAcademy}
+        # ausdrücklich gewählte Seiten auch zeigen, wenn „Im Menü verbergen“ gesetzt ist
+        includeNotInMenu = 1
         as = footerAcademy
       }
       60 = menu
@@ -104,6 +108,8 @@ page {
         if.isTrue = {$jfd.menu.footerLegal}
         special = list
         special.value = {$jfd.menu.footerLegal}
+        # ausdrücklich gewählte Seiten auch zeigen, wenn „Im Menü verbergen“ gesetzt ist
+        includeNotInMenu = 1
         as = footerLegal
       }
     }

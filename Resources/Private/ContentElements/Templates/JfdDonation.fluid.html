@@ -1,0 +1,74 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <f:for each="{record.tx_jfd_buttons}" as="button" iteration="it">
+        <f:if condition="{it.isFirst}"><f:variable name="donateButton" value="{button}" /></f:if>
+    </f:for>
+
+    <div class="jfd-donation">
+        <div class="jfd-donation__box">
+            <f:render partial="Eyebrow" arguments="{text: record.tx_jfd_eyebrow}" />
+            <f:if condition="{record.header}"><h2 class="jfd-donation__title">{record.header}</h2></f:if>
+            <f:if condition="{record.tx_jfd_items}">
+                <dl class="jfd-donation__facts">
+                    <f:for each="{record.tx_jfd_items}" as="item">
+                        <dt>{item.label}</dt>
+                        <f:if condition="{item.label} == 'IBAN'">
+                            <f:then><dd class="is-mono">{item.title}</dd></f:then>
+                            <f:else><dd>{item.title}</dd></f:else>
+                        </f:if>
+                    </f:for>
+                </dl>
+            </f:if>
+        </div>
+
+        <div class="jfd-donation__box">
+            <f:render partial="Eyebrow" arguments="{text: record.tx_jfd_eyebrow2}" />
+            <f:if condition="{record.subheader}"><h2 class="jfd-donation__title">{record.subheader}</h2></f:if>
+            <f:if condition="{record.bodytext}"><p class="jfd-donation__text"><f:format.nl2br>{record.bodytext}</f:format.nl2br></p></f:if>
+            <f:variable name="buttonLabel" value="Mit PayPal spenden" />
+            <f:if condition="{donateButton.label}"><f:variable name="buttonLabel" value="{donateButton.label}" /></f:if>
+            <f:if condition="{donateButton.title}"><f:variable name="buttonLabel" value="{donateButton.title}" /></f:if>
+            <f:if condition="{record.tx_jfd_paypal}">
+                <f:then>
+                    <f:comment>
+                        PayPal Donate SDK: Das SDK lädt beim Seitenaufruf, rendert den PayPal-Button unsichtbar,
+                        und Beträge und Spenden-Button öffnen ihn direkt (Resources/Public/JavaScript/paypal-donate.js).
+                        Ohne JavaScript bzw. vor dem Laden führen die Links zur PayPal-Spendenseite.
+                    </f:comment>
+                    <f:variable name="paypalUrl" value="https://www.paypal.com/donate/?hosted_button_id={record.tx_jfd_paypal}" />
+                    <div class="jfd-paypal" data-jfd-paypal="{record.tx_jfd_paypal}" data-jfd-paypal-target="jfd-paypal-{data.uid}">
+                        <f:if condition="{amounts}">
+                            <div class="jfd-donation__amounts">
+                                <f:for each="{amounts}" as="amount">
+                                    <a href="{paypalUrl}" class="jfd-amount" target="_blank" rel="noopener" data-jfd-paypal-open>{amount}</a>
+                                </f:for>
+                            </div>
+                        </f:if>
+                        <a href="{paypalUrl}" class="btn btn--cta jfd-donation__button" target="_blank" rel="noopener" data-jfd-paypal-open>{buttonLabel}</a>
+                        <div class="jfd-paypal__target" id="jfd-paypal-{data.uid}" hidden></div>
+                    </div>
+                    <f:asset.script identifier="jfdPaypalDonate" src="EXT:jfd_sitepackage/Resources/Public/JavaScript/paypal-donate.js" defer="1" />
+                </f:then>
+                <f:else>
+                    <f:if condition="{amounts}">
+                        <div class="jfd-donation__amounts">
+                            <f:for each="{amounts}" as="amount">
+                                <f:if condition="{donateButton.link}">
+                                    <f:then><f:link.typolink parameter="{donateButton.link}" class="jfd-amount">{amount}</f:link.typolink></f:then>
+                                    <f:else><span class="jfd-amount">{amount}</span></f:else>
+                                </f:if>
+                            </f:for>
+                        </div>
+                    </f:if>
+                    <f:if condition="{donateButton.link}">
+                        <f:link.typolink parameter="{donateButton.link}" class="btn btn--cta jfd-donation__button">{buttonLabel}</f:link.typolink>
+                    </f:if>
+                </f:else>
+            </f:if>
+        </div>
+    </div>
+</f:section>
+</html>

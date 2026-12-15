@@ -6,6 +6,12 @@
 plugin.tx_form.settings.yamlConfigurations.1700 = EXT:jfd_sitepackage/Configuration/Form/FormSetup.yaml
 
 lib.contentElement {
+  # bootstrap_package und fluid_styled_content belegen beide Index 0 – je nach Ladereihenfolge
+  # fehlen sonst die bootstrap_package-Templates (z. B. "TextpicAbove" für Text und Bild).
+  templateRootPaths.10 = EXT:bootstrap_package/Resources/Private/Templates/ContentElements/
+  partialRootPaths.10 = EXT:bootstrap_package/Resources/Private/Partials/ContentElements/
+  layoutRootPaths.10 = EXT:bootstrap_package/Resources/Private/Layouts/ContentElements/
+
   templateRootPaths.200 = EXT:jfd_sitepackage/Resources/Private/ContentElements/Templates/
   partialRootPaths.200 = EXT:jfd_sitepackage/Resources/Private/ContentElements/Partials/
 }
@@ -51,6 +57,52 @@ tt_content.jfd_cta {
 tt_content.jfd_infobox =< lib.contentElement
 tt_content.jfd_infobox {
   templateName = JfdInfobox
+  dataProcessing.1000 = record-transformation
+}
+
+tt_content.jfd_donation =< lib.contentElement
+tt_content.jfd_donation {
+  templateName = JfdDonation
+  dataProcessing.1000 = record-transformation
+  # Beträge (einer pro Zeile) → {amounts}
+  dataProcessing.1010 = split
+  dataProcessing.1010 {
+    fieldName = tx_jfd_tags
+    delimiter.char = 10
+    removeEmptyEntries = 1
+    as = amounts
+  }
+}
+
+tt_content.jfd_contact =< lib.contentElement
+tt_content.jfd_contact {
+  templateName = JfdContact
+  dataProcessing.1000 = record-transformation
+  # Kontaktformular aus dem Sitepackage über das Formular-Plugin von EXT:form rendern → {form}
+  variables.form = CASE
+  variables.form {
+    key.field = tx_jfd_form
+    default = TEXT
+    default.value =
+    kontakt = USER
+    kontakt {
+      userFunc = TYPO3\CMS\Extbase\Core\Bootstrap->run
+      extensionName = Form
+      pluginName = Formframework
+      settings.persistenceIdentifier = EXT:jfd_sitepackage/Resources/Private/Forms/Kontakt.form.yaml
+    }
+  }
+}
+
+tt_content.jfd_textmedia =< lib.contentElement
+tt_content.jfd_textmedia {
+  templateName = JfdTextmedia
+  dataProcessing.1000 = record-transformation
+}
+
+tt_content.jfd_gallery =< lib.contentElement
+tt_content.jfd_gallery {
+  templateName = JfdGallery
   dataProcessing.1000 = record-transformation
 }
 

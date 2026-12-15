@@ -129,6 +129,7 @@ return [
                     ['label' => 'Primär (dunkel)', 'value' => 'primary'],
                     ['label' => 'Sekundär (Rahmen)', 'value' => 'secondary'],
                     ['label' => 'Spenden (rot)', 'value' => 'cta'],
+                    ['label' => 'Gelb (auf dunklem Kasten)', 'value' => 'accent'],
                 ],
                 'default' => 'primary',
             ],

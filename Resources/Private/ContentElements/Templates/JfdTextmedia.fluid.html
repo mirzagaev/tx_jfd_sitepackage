@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header" />
+
+<f:section name="Main">
+    <div class="jfd-textmedia jfd-textmedia--{f:if(condition: record.tx_jfd_imagepos, then: record.tx_jfd_imagepos, else: 'right')}{f:if(condition: record.image, else: ' jfd-textmedia--no-image')}">
+        <div class="jfd-textmedia__text">
+            <f:if condition="{record.header}"><h2>{record.header}</h2></f:if>
+            <f:if condition="{record.bodytext}"><div class="jfd-lead jfd-textmedia__body"><f:format.html>{record.bodytext}</f:format.html></div></f:if>
+            <f:for each="{record.tx_jfd_buttons}" as="button">
+                <f:link.typolink parameter="{button.link}" class="jfd-more jfd-more--ink">{f:if(condition: button.title, then: button.title, else: button.label)} →</f:link.typolink>
+            </f:for>
+        </div>
+        <f:for each="{record.image}" as="image">
+            <div class="jfd-media jfd-textmedia__media">
+                <f:image image="{image}" maxWidth="900" />
+            </div>
+        </f:for>
+    </div>
+</f:section>
+</html>

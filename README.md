@@ -51,14 +51,29 @@ Die Hauptnavigation zeigt die erste Ebene unter der Startseite (Seiten mit „Im
 | Raster | `jfd_features` | Darstellung: Farbbalken · Nummern · Schritte · Liste 01–06 · Textspalten · Kontaktangaben; 1–4 Spalten | Werte, Kurse, Eltern-Tipps, Mitgliedschaft-Schritte, Sprösslinge-Liste, Über uns, Kontaktdaten |
 | Teaser-Karten | `jfd_teasers` | Karten mit Zielgruppe, Titel, Text, Link; „Alle ansehen“-Link | Academy-Angebote |
 | Kennzahlen | `jfd_stats` | Kennzahl + Erläuterung (Standard: dunkles Band) | „Was unsere Teilnehmenden erreichen“ |
-| Handlungsaufruf | `jfd_cta` | Überschrift, Text, ≤ 3 Buttons | „Unterstützen Sie unsere Arbeit“ |
+| Handlungsaufruf | `jfd_cta` | hell · dunkel · zentriert; Überschrift, Text, ≤ 3 Buttons (Stile: dunkel, Rahmen, Rot, Gelb) | „Unterstützen Sie unsere Arbeit“ |
 | Info-Kasten | `jfd_infobox` | Kopfzeile, Titel, optional Foto + Unterzeile, Text, Angaben-Liste, Buttons | „Auf einen Blick“, Spendenkonto, Online spenden, Ansprechperson |
 | Zitat / Motto | `jfd_quote` | Kopfzeile, Zitat (Standard: dunkles Band) | Motto der Eliten |
+| Spenden-Box | `jfd_donation` | links Spendenkonto (Angaben), rechts Online-Spende mit Betrags-Buttons + PayPal-Spendenbutton (siehe unten) | Spenden |
+| Kontakt | `jfd_contact` | Kontaktangaben mit Symbolen, Bild/Karte, daneben Kontaktformular aus `Kontakt.form.yaml` | Kontakt |
+| Text & Bild | `jfd_textmedia` | Überschrift, Text, Link, Bild links/rechts (4:3) | Über uns „Was wir tun“, Eliten |
+| Bildergalerie | `jfd_gallery` | Überschrift, Einleitung, Bilder im Raster (1–4 Spalten) | Vereinsheim, Sprösslinge-Fotos |
 
 Standard-Elemente: *Text & Medien* (Über uns „Was wir tun“, Eliten), *Bilder* (Vereinsheim-Galerie),
 *Text* (Danke-Text), *Formular* → „Kontakt“ aus `Resources/Private/Forms/Kontakt.form.yaml`.
 
 Listeneinträge (Buttons, Raster-Einträge, Karten, Kennzahlen, Angaben) liegen in der Tabelle `tx_jfdsitepackage_item`.
+
+### PayPal-Spendenbutton
+
+In der Spenden-Box (Reiter „Online spenden“) die **PayPal Button-ID** (`hosted_button_id`, z. B. `XT8J5XT77PK7U`) eintragen.
+Beim Seitenaufruf lädt `Resources/Public/JavaScript/paypal-donate.js` das PayPal Donate SDK und rendert den offiziellen Button unsichtbar.
+Ein Klick auf einen Betrag oder auf „Mit PayPal spenden“ öffnet direkt das eingebettete PayPal-Spendenfenster. Den Betrag wählt man bei PayPal.
+Solange das SDK nicht geladen ist (oder ohne JavaScript), führen die Links zu `paypal.com/donate/?hosted_button_id=…`.
+Ohne ID verlinken Beträge und Button auf den Link des ersten Buttons.
+
+Die nötigen CSP-Freigaben (paypalobjects.com, *.paypal.com) setzt `Configuration/ContentSecurityPolicies.php`.
+Eine Site-`csp.yaml` mit `inheritDefault: false` hebt sie auf. In dem Fall die Domains dort eintragen.
 
 ### Seitenaufbau nach Prototyp
 
@@ -93,5 +108,5 @@ Resources/Public/Icons/         favicon.svg, Extension.svg
 
 ## Offen
 
-- Karte mit Zwei-Klick-Lösung, Spenden-Link
+- Karte mit Zwei-Klick-Lösung
 - Inhalte: IBAN/BIC, Sprösslinge Werte 5/6, Eliten-Termine, Mitgliedschaft.pdf, Postanschrift

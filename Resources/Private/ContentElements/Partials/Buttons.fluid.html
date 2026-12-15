@@ -1,9 +1,9 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>Argumente: buttons (Listeneinträge mit title, link, style), class (optional)</f:comment>
+<f:comment>Argumente: buttons (Listeneinträge mit title bzw. label, link, style), class (optional)</f:comment>
 <f:if condition="{buttons}">
     <div class="jfd-buttons {class}">
         <f:for each="{buttons}" as="button">
-            <f:link.typolink parameter="{button.link}" class="btn btn--{f:if(condition: button.style, then: button.style, else: 'primary')}">{button.title}</f:link.typolink>
+            <f:link.typolink parameter="{button.link}" class="btn btn--{f:if(condition: button.style, then: button.style, else: 'primary')}">{f:if(condition: button.title, then: button.title, else: button.label)}</f:link.typolink>
         </f:for>
     </div>
 </f:if>

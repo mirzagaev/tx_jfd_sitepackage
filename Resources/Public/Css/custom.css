@@ -110,6 +110,8 @@ BUTTONS (auch im RTE als Link-Klasse nutzbar)
 .btn--secondary:hover { border-color: var(--jfd-ink); color: var(--jfd-ink); }
 .btn--cta { background: var(--jfd-red-cta); color: #fff; }
 .btn--cta:hover { background: var(--jfd-red); color: #fff; }
+.btn--accent { background: var(--jfd-yellow); color: var(--jfd-ink); font-weight: 600; }
+.btn--accent:hover { background: #FFD21F; color: var(--jfd-ink); }
 
 /**********************************************
 LOGO
@@ -370,15 +372,24 @@ JFD-INHALTSELEMENTE
   font-weight: 600;
   font-size: 18px;
 }
+.jfd-feature:nth-child(3n+2) .jfd-feature__step { background: var(--jfd-red); }
+.jfd-feature:nth-child(3n+3) .jfd-feature__step { background: var(--jfd-yellow); color: var(--jfd-ink); }
 
 /* … Textspalten */
 .jfd-features--text .jfd-grid { gap: 48px 56px; }
 .jfd-features--text .jfd-feature { gap: 14px; }
 .jfd-features--text .jfd-feature__title { font-size: 28px; line-height: 1.2; }
 .jfd-features--text .jfd-feature__text { font-size: 17px; line-height: 1.7; }
+.jfd-features--text .jfd-more { color: var(--jfd-ink); font-size: 17px; }
 
 /* … Kontaktangaben */
-.jfd-features--contact .jfd-grid { gap: 24px; }
+.jfd-features--contact .jfd-grid {
+  gap: 22px;
+  background: var(--jfd-surface);
+  border: 1px solid var(--jfd-line);
+  border-radius: var(--jfd-radius-lg);
+  padding: 28px;
+}
 .jfd-features--contact .jfd-feature { flex-direction: row; gap: 14px; align-items: flex-start; }
 .jfd-feature__icon { color: var(--jfd-red-cta); padding-top: 2px; }
 .jfd-feature__body { display: flex; flex-direction: column; gap: 2px; font-size: 16px; line-height: 1.6; }
@@ -431,6 +442,78 @@ JFD-INHALTSELEMENTE
 .jfd-cta__text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .jfd-cta__text h2 { margin: 0; font-size: 30px; line-height: 1.25; color: var(--jfd-ink); }
 .jfd-cta .jfd-buttons { padding-top: 0; }
+.jfd-cta--dark { background: var(--jfd-dark); border-color: var(--jfd-dark); color: #fff; }
+.jfd-cta--dark .jfd-cta__text h2 { color: #fff; }
+.jfd-cta--dark .jfd-lead { color: var(--jfd-dark-text); }
+.jfd-cta--dark .btn--secondary { background: transparent; color: #fff; border-color: #777; }
+.jfd-cta--dark .btn--secondary:hover { border-color: #fff; color: #fff; }
+.jfd-cta--plain { background: none; border: 0; padding: 24px 0; flex-direction: column; text-align: center; gap: 16px; }
+.jfd-cta--plain .jfd-cta__text { flex: none; align-items: center; }
+.jfd-cta--plain .jfd-lead { max-width: 620px; }
+.jfd-cta--plain .jfd-buttons { justify-content: center; }
+
+/* Spenden-Box (jfd_donation) */
+.jfd-donation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.jfd-donation__box {
+  background: var(--jfd-surface);
+  border: 1px solid var(--jfd-line);
+  border-radius: var(--jfd-radius-lg);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--jfd-ink);
+}
+.jfd-donation .eyebrow { letter-spacing: 0.06em; }
+.jfd-donation__title { margin: 0; font-size: 28px; }
+.jfd-donation__text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--jfd-muted); }
+.jfd-donation__facts { margin: 0; display: grid; grid-template-columns: 140px minmax(0, 1fr); row-gap: 12px; font-size: 16px; line-height: 1.5; }
+.jfd-donation__facts dt { color: var(--jfd-subtle); }
+.jfd-donation__facts dd { margin: 0; font-weight: 500; }
+.jfd-donation__facts dd.is-mono { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.02em; }
+.jfd-donation__amounts { display: flex; gap: 10px; flex-wrap: wrap; }
+.jfd-amount {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--jfd-line-strong);
+  border-radius: var(--jfd-radius-btn);
+  background: var(--jfd-surface);
+  color: var(--jfd-ink);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+a.jfd-amount:hover { border-color: var(--jfd-ink); color: var(--jfd-ink); }
+.jfd-donation__button { text-align: center; padding: 15px 24px; }
+
+/* PayPal-Spendenbutton (Resources/Public/JavaScript/paypal-donate.js) */
+.jfd-paypal { display: flex; flex-direction: column; gap: 16px; }
+
+/* Kontakt (jfd_contact) */
+.jfd-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; }
+.jfd-contact--no-form { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+.jfd-contact__info { display: flex; flex-direction: column; gap: 20px; }
+.jfd-contact__card {
+  background: var(--jfd-surface);
+  border: 1px solid var(--jfd-line);
+  border-radius: var(--jfd-radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.jfd-contact__item { display: flex; gap: 14px; align-items: flex-start; }
+.jfd-contact__label { font-size: 15px; font-weight: 600; }
+.jfd-contact__media { border-radius: var(--jfd-radius-lg); }
+.jfd-contact__form {
+  background: var(--jfd-surface);
+  border: 1px solid var(--jfd-line);
+  border-radius: var(--jfd-radius-lg);
+  padding: 36px;
+}
+.jfd-contact__form-title { margin: 0 0 20px; font-size: 26px; }
 
 /* Info-Kasten (jfd_infobox) */
 .facts {
@@ -458,38 +541,86 @@ JFD-INHALTSELEMENTE
 .facts .jfd-buttons .btn--primary,
 .facts .jfd-buttons .btn--cta { flex: 1 1 100%; text-align: center; }
 
+/* Text & Bild (jfd_textmedia) */
+.jfd-textmedia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
+.jfd-textmedia--no-image { grid-template-columns: minmax(0, 1fr); }
+.jfd-textmedia__text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.jfd-textmedia__text h2 { margin: 0; }
+.jfd-textmedia__body { max-width: none; line-height: 1.7; }
+.jfd-textmedia--left .jfd-textmedia__media { order: -1; }
+.jfd-more--ink { color: var(--jfd-ink); }
+
+/* Bildergalerie (jfd_gallery) */
+.jfd-gallery__grid { gap: 20px; }
+.jfd-gallery__item { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.jfd-gallery__caption { font-size: 14px; color: var(--jfd-subtle); }
+
 /* Zitat / Motto (jfd_quote) */
 .jfd-quote { margin: 0 auto; max-width: 860px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center; padding: 16px 0; }
 .jfd-quote__label { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--jfd-yellow); }
 .jfd-quote__text { margin: 0; }
 .jfd-quote__text p { margin: 0; font-family: var(--jfd-font-serif); font-style: italic; font-weight: 500; font-size: 40px; line-height: 1.3; }
 
-/* Kontaktformular (EXT:form) */
-.frame-type-form_formframework form { display: flex; flex-direction: column; gap: 18px; }
-.frame-type-form_formframework label { display: block; font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+/* Kontaktformular (EXT:form) – im Kontakt-Element und im Standard-Element „Formular“ */
+.frame-type-form_formframework .frame-inner,
+.frame-type-form_formframework > header + * {
+  max-width: 760px;
+}
+.jfd-contact__form form,
+.frame-type-form_formframework form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.jfd-contact__form form > *,
+.frame-type-form_formframework form > * { grid-column: 1 / -1; }
+.jfd-contact__form form > fieldset,
+.frame-type-form_formframework form > fieldset { display: contents; border: 0; margin: 0; padding: 0; }
+.jfd-contact__form form > fieldset > legend,
+.frame-type-form_formframework form > fieldset > legend { display: none; }
+.jfd-contact__form form .form-group,
+.frame-type-form_formframework form .form-group { grid-column: 1 / -1; margin: 0; }
+.jfd-contact__form .form-element-text, .jfd-contact__form .form-element-email,
+.frame-type-form_formframework .form-element-text, .frame-type-form_formframework .form-element-email { grid-column: span 1; }
+.jfd-contact__form label,
+.frame-type-form_formframework label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.jfd-contact__form .form-check label,
+.frame-type-form_formframework .form-check label { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; line-height: 1.6; color: var(--jfd-muted); }
+.jfd-contact__form input[type="checkbox"],
+.frame-type-form_formframework input[type="checkbox"] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--jfd-ink); flex: none; }
+.jfd-contact__form input[type="text"], .jfd-contact__form input[type="email"], .jfd-contact__form select, .jfd-contact__form textarea,
 .frame-type-form_formframework input[type="text"],
 .frame-type-form_formframework input[type="email"],
 .frame-type-form_formframework select,
 .frame-type-form_formframework textarea {
   width: 100%;
   font: inherit;
+  font-size: 16px;
   padding: 12px 14px;
   border: 1px solid var(--jfd-line-strong);
   border-radius: var(--jfd-radius-btn);
   background: var(--jfd-surface);
   color: var(--jfd-ink);
 }
+.jfd-contact__form textarea,
+.frame-type-form_formframework textarea { resize: vertical; line-height: 1.5; }
+.jfd-contact__form .required, .frame-type-form_formframework .required { color: var(--jfd-red-cta); }
+.jfd-contact__form .error, .frame-type-form_formframework .error,
+.jfd-contact__form .invalid-feedback, .frame-type-form_formframework .invalid-feedback { color: var(--jfd-red-cta); font-size: 14px; }
+.jfd-contact__form .actions, .frame-type-form_formframework .actions,
+.jfd-contact__form nav, .frame-type-form_formframework form nav { display: flex; justify-content: flex-end; }
+.jfd-contact__form button[type="submit"], .jfd-contact__form .btn-primary,
 .frame-type-form_formframework button[type="submit"],
 .frame-type-form_formframework .btn-primary {
   font: inherit;
+  font-size: 16px;
   font-weight: 500;
-  background: var(--jfd-ink);
+  min-height: 48px;
+  background: var(--jfd-red-cta);
   color: #fff;
   border: 0;
   border-radius: var(--jfd-radius-btn);
-  padding: 14px 24px;
+  padding: 14px 28px;
   cursor: pointer;
 }
+.jfd-contact__form button[type="submit"]:hover,
+.frame-type-form_formframework button[type="submit"]:hover { background: var(--jfd-red); }
 
 /**********************************************
 RESPONSIVE
@@ -498,6 +629,7 @@ RESPONSIVE
   .site-footer__grid,
   .jfd-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-columns { grid-template-columns: minmax(0, 1fr); }
+  .jfd-contact { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 760px) {
@@ -514,7 +646,17 @@ RESPONSIVE
   .jfd-cols-3,
   .jfd-cols-4 { grid-template-columns: 1fr; }
 
-  .frame-box, .jfd-cta { padding: 24px; }
+  .frame-box, .jfd-cta, .jfd-donation__box, .jfd-contact__form { padding: 24px; }
+  .jfd-cta--plain { padding: 16px 0; }
+  .jfd-donation { grid-template-columns: 1fr; }
+  .jfd-textmedia { grid-template-columns: 1fr; gap: 24px; }
+  .jfd-textmedia--left .jfd-textmedia__media { order: 0; }
+  .jfd-donation__facts { grid-template-columns: 1fr; row-gap: 4px; }
+  .jfd-donation__facts dd { margin-bottom: 8px; }
+  .jfd-contact__form form,
+  .frame-type-form_formframework form { grid-template-columns: 1fr; }
+  .jfd-contact__form .form-element-text, .jfd-contact__form .form-element-email,
+  .frame-type-form_formframework .form-element-text, .frame-type-form_formframework .form-element-email { grid-column: 1 / -1; }
   .page-main > .frame-box:last-child { padding-bottom: 24px; }
   .hero .frame { padding-top: 48px; padding-bottom: 40px; }
   .jfd-hero { gap: 32px; }
